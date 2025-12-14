@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان رضا العملاء - مطاعم مارب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --main: #7f3979;
+            --main-light: #9a5a95;
+            --bg: #faf5fa;
+            --card: #ffffff;
+            --soft: #f4edf4;
+            --whatsapp: #25D366;
+            --error: #dc3545;
+            --success: #28a745;
+            --text: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", "Tahoma", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            border-top: 8px solid var(--main);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .header i {
+            font-size: 48px;
+            color: var(--main);
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            color: #4e244a;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--main);
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* ===== PROGRESS ===== */
+        .progress-box {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--main);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--main), var(--main-light));
+            transition: width 0.5s ease;
+        }
+
+        /* ===== FORM ===== */
+        .form-card {
+            background: var(--card);
+            padding: 25px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question-title {
+            font-weight: 600;
+            color: #4e244a;
+            margin-bottom: 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-title::before {
+            content: "•";
+            color: var(--main);
+            margin-left: 8px;
+            font-size: 20px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option {
+            display: flex;
+        }
+
+        .option input {
+            display: none;
+        }
+
+        .option span {
+            display: block;
+            width: 100%;
+            padding: 14px 10px;
+            background: var(--soft);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option span:hover {
+            background: #e9dfe9;
+            transform: translateY(-2px);
+        }
+
+        .option input:checked + span {
+            background: var(--main);
+            color: #fff;
+            border-color: var(--main);
+            box-shadow: 0 4px 12px rgba(127, 57, 121, 0.3);
+        }
+
+        /* ===== TEXTAREA ===== */
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            resize: vertical;
+            font-size: 15px;
+            transition: border 0.3s;
+            background: var(--soft);
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--main);
+            box-shadow: 0 0 0 3px rgba(127, 57, 121, 0.1);
+        }
+
+        textarea::placeholder {
+            color: #888;
+        }
+
+        /* ===== BUTTON ===== */
+        button {
+            width: 100%;
+            padding: 18px;
+            background: var(--whatsapp);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        button:hover:not(:disabled) {
+            background: #1da851;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ===== ERROR ===== */
+        .error {
+            display: none;
+            margin-top: 15px;
+            background: #fff1f1;
+            color: var(--error);
+            padding: 12px 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 14px;
+            border-right: 4px solid var(--error);
+            animation: fadeIn 0.3s;
+        }
+
+        .error.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* ===== THANK YOU ===== */
+        .thankyou {
+            display: none;
+            background: var(--card);
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .thankyou i {
+            font-size: 60px;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .thankyou h3 {
+            margin: 0 0 10px;
+            color: #4e244a;
+            font-size: 22px;
+        }
+
+        .thankyou p {
+            margin: 0;
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+        }
+
+        .loading.show {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #eee;
+            border-top: 4px solid var(--main);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        .loading p {
+            font-size: 16px;
+            color: var(--main);
+            font-weight: 500;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <i class="fas fa-utensils"></i>
+            <h1>مطاعم مارب</h1>
+            <p>استبيان رضا العملاء</p>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-box">
+            <div class="progress-text">
+                <span>التقدم:</span>
+                <span id="percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="bar"></div>
+            </div>
+        </div>
+
+        <!-- FORM -->
+        <form id="form" class="form-card">
+            <!-- QUESTION 1 -->
+            <div class="question" data-required="true">
+                <div class="question-title">جودة الطعام</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="ممتاز">
+                        <span>ممتاز</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="جيد">
+                        <span>جيد</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="مقبول">
+                        <span>مقبول</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="غير راضي">
+                        <span>غير راضي</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- QUESTION 2 -->
+            <div class="question" data-required="true">
+                <div class="question-title">حرارة الطعام عند التقديم</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="ممتاز">
+                        <span>ممتاز</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="جيد">
+                        <span>جيد</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="مقبول">
+                        <span>مقبول</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="غير راضي">
+                        <span>غير راضي</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- QUESTION 3 -->
+            <div class="question" data-required="true">
+                <div class="question-title">نظافة المطعم</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="ممتاز">
+                        <span>ممتاز</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="جيد">
+                        <span>جيد</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="مقبول">
+                        <span>مقبول</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="غير راضي">
+                        <span>غير راضي</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- QUESTION 4 -->
+            <div class="question" data-required="true">
+                <div class="question-title">استقبال الموظفين وتعاملهم</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q4" value="ممتاز">
+                        <span>ممتاز</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="جيد">
+                        <span>جيد</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="مقبول">
+                        <span>مقبول</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="غير راضي">
+                        <span>غير راضي</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- QUESTION 5 -->
+            <div class="question" data-required="true">
+                <div class="question-title">سرعة الخدمة وجودتها</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q5" value="ممتاز">
+                        <span>ممتاز</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="جيد">
+                        <span>جيد</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="مقبول">
+                        <span>مقبول</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="غير راضي">
+                        <span>غير راضي</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- QUESTION 6 -->
+            <div class="question" data-required="true">
+                <div class="question-title">مستوى الرضا العام</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q6" value="ممتاز">
+                        <span>ممتاز</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="جيد">
+                        <span>جيد</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="مقبول">
+                        <span>مقبول</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="غير راضي">
+                        <span>غير راضي</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- QUESTION 7 -->
+            <div class="question" data-required="true">
+                <div class="question-title">هل تنصح الآخرين بتجربة المطعم؟</div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q7" value="نعم بالتأكيد">
+                        <span>نعم بالتأكيد</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="ربما">
+                        <span>ربما</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="لا">
+                        <span>لا</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- NOTES (NOT REQUIRED) -->
+            <div class="question" data-required="false">
+                <div class="question-title">ملاحظات إضافية (اختياري)</div>
+                <textarea id="notes" placeholder="شاركنا بملاحظاتك أو اقتراحاتك لتحسين تجربتك..."></textarea>
+            </div>
+
+            <!-- ERROR MESSAGE -->
+            <div class="error" id="error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>يرجى الإجابة على جميع الأسئلة قبل الإرسال</span>
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+            <button type="button" id="send" disabled>
+                <i class="fab fa-whatsapp"></i>
+                إرسال الاستبيان عبر واتساب
+            </button>
+        </form>
+
+        <!-- THANK YOU MESSAGE -->
+        <div class="thankyou" id="done">
+            <i class="fas fa-check-circle"></i>
+            <h3>شكراً لك على وقتك</h3>
+            <p>سيتم فتح تطبيق واتساب لإرسال تقييمك</p>
+        </div>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>جاري فتح واتساب...</p>
+    </div>
+
+    <script>
+        // العناصر الرئيسية
+        const form = document.getElementById('form');
+        const progressBar = document.getElementById('bar');
+        const percentText = document.getElementById('percent');
+        const sendButton = document.getElementById('send');
+        const errorMessage = document.getElementById('error');
+        const loadingScreen = document.getElementById('loading');
+        const thankyouScreen = document.getElementById('done');
+        const notesTextarea = document.getElementById('notes');
+        
+        // الأسئلة المطلوبة (7 أسئلة)
+        const requiredQuestions = document.querySelectorAll('.question[data-required="true"]');
+        const totalRequiredQuestions = requiredQuestions.length;
+        
+        // رقم واتساب
+        const whatsappNumber = "966590681513";
+        
+        // تحديث شريط التقدم وحالة الزر
+        function updateProgress() {
+            let answered = 0;
+            
+            requiredQuestions.forEach(question => {
+                const checkedInput = question.querySelector('input[type="radio"]:checked');
+                if (checkedInput) {
+                    answered++;
+                }
+            });
+            
+            const percentage = Math.round((answered / totalRequiredQuestions) * 100);
+            
+            // تحديث الشريط والنص
+            progressBar.style.width = percentage + '%';
+            percentText.textContent = percentage + '%';
+            
+            // تفعيل/تعطيل زر الإرسال
+            sendButton.disabled = answered !== totalRequiredQuestions;
+            
+            // إخفاء رسالة الخطأ إذا كانت معروضة
+            if (answered === totalRequiredQuestions && errorMessage.classList.contains('show')) {
+                errorMessage.classList.remove('show');
+            }
+        }
+        
+        // إضافة مستمعي الأحداث لجميع أزرار الراديو
+        document.querySelectorAll('input[type="radio"]').forEach(input => {
+            input.addEventListener('change', updateProgress);
+        });
+        
+        // إضافة حدث النقر لزر الإرسال
+        sendButton.addEventListener('click', function() {
+            // التحقق من إجابة جميع الأسئلة المطلوبة
+            let allAnswered = true;
+            let unansweredQuestions = [];
+            
+            requiredQuestions.forEach((question, index) => {
+                const checkedInput = question.querySelector('input[type="radio"]:checked');
+                if (!checkedInput) {
+                    allAnswered = false;
+                    unansweredQuestions.push(index + 1);
+                }
+            });
+            
+            if (!allAnswered) {
+                errorMessage.classList.add('show');
+                errorMessage.innerHTML = `<i class="fas fa-exclamation-circle"></i>
+                                         <span>يرجى الإجابة على السؤال ${unansweredQuestions.join(', ')}</span>`;
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            
+            // إخفاء النموذج وعرض شاشة التحميل
+            form.style.display = 'none';
+            loadingScreen.classList.add('show');
+            
+            // بناء رسالة واتساب
+            let message = "📋 *استبيان رضا العملاء - مطاعم مارب*\n\n";
+            message += "نتائج التقييم:\n\n";
+            
+            // إضافة إجابات الأسئلة
+            requiredQuestions.forEach((question, index) => {
+                const questionTitle = question.querySelector('.question-title').textContent;
+                const checkedInput = question.querySelector('input[type="radio"]:checked');
+                
+                if (checkedInput) {
+                    message += `${index + 1}. ${questionTitle}\n   - الإجابة: ${checkedInput.value}\n\n`;
+                }
+            });
+            
+            // إضافة الملاحظات إذا وجدت
+            const notes = notesTextarea.value.trim();
+            if (notes) {
+                message += `📝 *ملاحظات إضافية:*\n${notes}\n\n`;
+            }
+            
+            message += `_________________________\n`;
+            message += `تم الإرسال عبر استبيان مطاعم مارب الإلكتروني`;
+            
+            // تشفير الرسالة للرابط
+            const encodedMessage = encodeURIComponent(message);
+            
+            // رابط واتساب
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // فتح واتساب بعد تأخير قصير
+            setTimeout(() => {
+                // محاولة فتح واتساب في نافذة جديدة
+                const newWindow = window.open(whatsappURL, '_blank');
+                
+                // إخفاء شاشة التحميل وعرض شكرًا
+                loadingScreen.classList.remove('show');
+                thankyouScreen.style.display = 'block';
+                
+                // إذا لم يفتح واتساب، إظهار رسالة بديلة
+                setTimeout(() => {
+                    if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
+                        thankyouScreen.innerHTML = `
+                            <i class="fas fa-exclamation-circle" style="color: #dc3545;"></i>
+                            <h3>حدث خطأ في فتح واتساب</h3>
+                            <p>يرجى المحاولة مرة أخرى أو نسخ الرابط أدناه:</p>
+                            <p style="background: #f5f5f5; padding: 10px; border-radius: 5px; margin: 10px 0;">
+                                <a href="${whatsappURL}" target="_blank">${whatsappURL.substring(0, 50)}...</a>
+                            </p>
+                        `;
+                    }
+                }, 2000);
+                
+                // إعادة تعيين النموذج بعد 8 ثوان
+                setTimeout(() => {
+                    form.reset();
+                    form.style.display = 'block';
+                    thankyouScreen.style.display = 'none';
+                    updateProgress();
+                }, 8000);
+                
+            }, 1500);
+        });
+        
+        // إضافة حدث لإدخال الملاحظات (اختياري)
+        notesTextarea.addEventListener('input', function() {
+            // تحديث النص فقط، لا يؤثر على التقدم
+        });
+        
+        // تحديث التقدم عند التحميل
+        updateProgress();
+        
+        // إضافة تأثيرات تفاعلية للحقول
+        notesTextarea.addEventListener('focus', function() {
+            this.style.borderColor = 'var(--main)';
+            this.style.boxShadow = '0 0 0 3px rgba(127, 57, 121, 0.1)';
+        });
+        
+        notesTextarea.addEventListener('blur', function() {
+            this.style.borderColor = '#ddd';
+            this.style.boxShadow = 'none';
+        });
+        
+        // تحسين تجربة المستخدم على الأجهزة المحمولة
+        if ('ontouchstart' in window) {
+            document.querySelectorAll('.option span').forEach(span => {
+                span.style.padding = '16px 12px';
+            });
+        }
+        
+        // إضافة رسالة تأكيد إذا حاول المستخدم تحديث الصفحة
+        window.addEventListener('beforeunload', function(e) {
+            // التحقق إذا كان هناك إجابات
+            let hasAnswers = false;
+            requiredQuestions.forEach(question => {
+                const checkedInput = question.querySelector('input[type="radio"]:checked');
+                if (checkedInput) {
+                    hasAnswers = true;
+                }
+            });
+            
+            if (hasAnswers) {
+                e.preventDefault();
+                e.returnValue = 'لديك إجابات غير مرسلة. هل أنت متأكد أنك تريد تحديث الصفحة؟';
+                return e.returnValue;
+            }
+        });
+    </script>
+</body>
+</html>
